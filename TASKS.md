@@ -35,12 +35,13 @@
 
 ## Этап 3 — Подключение базы данных Neon через CLI и Drizzle ORM
 - [ ] Авторизоваться в Neon CLI (`neon.cmd login --profile DEFAULT`) и создать проект Neon через CLI
-- [ ] Получить `DATABASE_URL` и записать в `.env.local` и `.env.example`
-- [ ] Установить `drizzle-orm`, `@neondatabase/serverless`, `drizzle-kit`, `dotenv`, `tsx`
-- [ ] Создать `src/db/schema.ts`, `src/db/index.ts`, `drizzle.config.ts` и выполнить миграцию схемы в Neon
-- [ ] Написать и выполнить `src/db/seed.ts` (контент сайта, услуги в сумах, стартовая база Q&A)
-- [ ] Подключить главную страницу и `/api/content`, `/api/services`, `/api/feedback` к Neon
-- [ ] Прогнать `lint`, `typecheck`, `build`, сделать коммит и пуш в GitHub
+- [ ] Получить `DATABASE_URL` и записать в `.env.local` (шаблон `.env.example` готов)
+- [x] Установить `drizzle-orm`, `@neondatabase/serverless`, `drizzle-kit`, `dotenv`, `tsx` и добавить `.env.example`
+- [x] Создать `src/db/schema.ts`, `src/db/index.ts`, `src/db/queries.ts`, `drizzle.config.ts`
+- [x] Написать идемпотентный сид `src/db/seed.ts` (контент сайта, услуги в сумах, стартовая база Q&A)
+- [ ] Выполнить `npm.cmd run db:push` и `npm.cmd run db:seed` после получения `DATABASE_URL`
+- [x] Подключить главную страницу и `/api/health`, `/api/content`, `/api/services`, `/api/feedback` к Neon
+- [x] Прогнать `lint`, `typecheck`, `build`, сделать коммит и пуш в GitHub
 
 ## Этап 4 — Серверная логика AI-ассистента (Gemini 3.1 Flash-Lite / Groq + БД Q&A)
 - [ ] Установить `@google/genai` и `groq-sdk`, настроить `GEMINI_API_KEY` / `GROQ_API_KEY`

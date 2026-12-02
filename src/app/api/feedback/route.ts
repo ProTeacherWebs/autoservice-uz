@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { createFeedbackRequest } from "@/db/queries";
 import { isValidUzPhone } from "@/lib/format";
 
 const feedbackSchema = z.object({
@@ -13,6 +14,7 @@ const feedbackSchema = z.object({
   estimatedUzs: z.number().int().nonnegative().optional().default(0),
   message: z.string().trim().max(1000).optional().default(""),
   source: z.enum(["web", "tma"]).optional().default("web"),
+  telegramUserId: z.string().trim().max(64).nullable().optional(),
 });
 
 export async function POST(request: Request) {
@@ -28,9 +30,12 @@ export async function POST(request: Request) {
       );
     }
 
+    const saved = await createFeedbackRequest(parsed.data);
+
     return NextResponse.json({
       ok: true,
-      requestId: Date.now(),
+      persisted: saved.persisted,
+      requestId: saved.id,
       data: parsed.data,
     });
   } catch {
