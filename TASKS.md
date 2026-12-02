@@ -9,26 +9,26 @@
 - [x] Установить фронтенд-зависимости (`motion`, `@phosphor-icons/react`, `simple-icons`, `clsx`, `tailwind-merge`, `zod`) и добавить скрипт `typecheck`
 - [x] Локально подключить скиллы `unslop`, `frontend-design`, `design-taste-frontend` (`tasteskill.dev`) в `.agents/skills/`
 - [x] Создать `PRD.md`, `SPEC.md`, `TASKS.md`, `SESSION_NOTES.md`
-- [ ] Прогнать `lint`, `typecheck`, `build` и загрузить Stage 1 в GitHub (`main`)
+- [x] Прогнать `lint`, `typecheck`, `build` и загрузить Stage 1 в GitHub (`main`)
 
 ## Этап 2 — Визуальная часть сайта, анимации Motion и интерфейс AI-ассистента
-- [ ] Сгенерировать 3 фотореалистичных изображения автосервиса в `public/images/` (`hero-garage.png`, `diagnostics.png`, `engine-service.png`)
-- [ ] Настроить шрифты `Manrope` + `JetBrains Mono` и темную палитру (`#0D0F12`, `#F97316`) в `layout.tsx` и `globals.css`
-- [ ] Реализовать утилиты форматирования цен в сумах (`UZS`) и телефонов `+998 (XX) XXX-XX-XX` (`src/lib/format.ts`, `src/data/default-content.ts`)
-- [ ] Собрать секции главной страницы с анимациями `motion/react`:
-  - [ ] `Header` (навигация в одну строку, CTA «Записаться на сервис»)
-  - [ ] `HeroSection` (асимметричный split-экран с параллаксом)
-  - [ ] `BrandsMarquee` (единая лента логотипов `simple-icons`)
-  - [ ] `CapabilitiesBento` (асимметричная bento-сетка с фото техцентра)
-  - [ ] `ServiceCatalog` (категории + живой калькулятор ТО в сумах)
-  - [ ] `ProcessSection` (4 шага диагностики и ремонта)
-  - [ ] `ReviewsSection` (отзывы автовладельцев Ташкента)
-  - [ ] `BookingSection` (форма записи с маской `+998 (XX) XXX-XX-XX` и валидацией)
-  - [ ] `Footer`
-- [ ] Реализовать фиксированный снизу справа виджет AI-ассистента (`AiAssistantWidget.tsx`) с редактированием и удалением сообщений + локальные API-обработчики предпросмотра
-- [ ] Создать базовые страницы `/admin` и `/tma` (заглушки до этапов 5 и 6)
-- [ ] Провести анти-слоп и контрастный аудит, прогнать `lint`, `typecheck`, `build`
-- [ ] Обновить `TASKS.md` после визуальной части, сделать коммит и пуш в GitHub
+- [x] Сгенерировать 3 фотореалистичных изображения автосервиса в `public/images/` (`hero-garage.jpg`, `diagnostics.jpg`, `engine-service.jpg`)
+- [x] Настроить шрифты `Manrope` + `JetBrains Mono` и темную палитру (`#0D0F12`, `#F97316`) в `layout.tsx` и `globals.css`
+- [x] Реализовать утилиты форматирования цен в сумах (`UZS`) и телефонов `+998 (XX) XXX-XX-XX` (`src/lib/format.ts`, `src/data/default-content.ts`)
+- [x] Собрать секции главной страницы с анимациями `motion/react`:
+  - [x] `Header` (навигация в одну строку, CTA «Записаться на сервис»)
+  - [x] `HeroSection` (асимметричный split-экран с параллаксом)
+  - [x] `BrandsMarquee` (единая лента логотипов `simple-icons`)
+  - [x] `CapabilitiesBento` (асимметричная bento-сетка с фото техцентра)
+  - [x] `ServiceCatalog` (категории + живой калькулятор ТО в сумах)
+  - [x] `ProcessSection` (4 шага диагностики и ремонта)
+  - [x] `ReviewsSection` (отзывы автовладельцев Ташкента)
+  - [x] `BookingSection` (форма записи с маской `+998 (XX) XXX-XX-XX` и валидацией)
+  - [x] `Footer`
+- [x] Реализовать фиксированный снизу справа виджет AI-ассистента (`AiAssistantWidget.tsx`) с редактированием и удалением сообщений + локальные API-обработчики предпросмотра
+- [x] Создать базовые страницы `/admin` и `/tma` (заглушки до этапов 5 и 6)
+- [x] Провести анти-слоп и контрастный аудит, прогнать `lint`, `typecheck`, `build`
+- [x] Обновить `TASKS.md` после визуальной части, сделать коммит и пуш в GitHub
 
 ## Этап 3 — Подключение базы данных Neon через CLI и Drizzle ORM
 - [ ] Авторизоваться в Neon CLI (`neon.cmd login --profile DEFAULT`) и создать проект Neon через CLI
