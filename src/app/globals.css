@@ -1,24 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg-base: #0d0f12;
-  --color-bg-surface: #151920;
-  --color-bg-panel: #1c222b;
-  --color-text-primary: #f3f5f7;
-  --color-text-secondary: #9aa4b2;
-  --color-accent: #f97316;
-  --color-accent-hover: #ea580c;
+  --color-anthracite: #111315;
+  --color-anthracite-elevated: #181b1f;
+  --color-stone: #edebe6;
+  --color-stone-card: #f7f5f0;
+  --color-bronze: #a89060;
+  --color-bronze-hover: #927a4c;
+  --color-bronze-light: #c5ae7e;
+  --color-bronze-ink: #7d673b;
+  --font-display: var(--font-oswald), system-ui, sans-serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-:root {
-  color-scheme: dark;
-}
-
 body {
-  background-color: #0d0f12;
-  color: #f3f5f7;
+  background-color: #edebe6;
+  color: #111315;
 }
 
 .tabular-nums {
@@ -35,7 +33,7 @@ body {
 }
 
 .animate-marquee {
-  animation: marquee-scroll 32s linear infinite;
+  animation: marquee-scroll 34s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

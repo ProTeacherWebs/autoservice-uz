@@ -1,7 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { MapPin, Phone, Clock, CheckCircle, PaperPlaneTilt } from "@phosphor-icons/react";
+import {
+  MapPin,
+  Phone,
+  Clock,
+  CheckCircle,
+  PaperPlaneTilt,
+} from "@phosphor-icons/react";
 import type { ServiceItem, SiteContentMap } from "@/data/default-content";
 import { formatUzPhone, formatUzs, isValidUzPhone } from "@/lib/format";
 
@@ -37,7 +43,9 @@ export function BookingSection({
       return;
     }
     if (!isValidUzPhone(phone)) {
-      setError("Укажите корректный номер телефона в формате +998 (XX) XXX-XX-XX");
+      setError(
+        "Укажите корректный номер телефона в формате +998 (XX) XXX-XX-XX",
+      );
       return;
     }
     if (carModel.trim().length < 2) {
@@ -79,43 +87,53 @@ export function BookingSection({
   }
 
   return (
-    <section id="booking" className="border-t border-white/10 py-20 lg:py-24">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <section
+      id="booking"
+      className="border-t border-[#A89060]/30 bg-[#111315] py-20 text-[#F7F5F0] lg:py-28"
+    >
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
-          <h2 className="text-3xl font-semibold tracking-tight text-[#F3F5F7] sm:text-4xl">
-            Запись и обратная связь
+          <h2 className="font-display text-3xl font-medium uppercase tracking-[0.04em] text-[#C5AE7E] sm:text-4xl">
+            Связаться и записаться
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#9AA4B2]">
-            Оставьте контакты, чтобы мастер-приемщик подтвердил время заезда в
-            бокс и уточнил наличие запчастей.
+          <p className="mt-4 font-display text-xl uppercase tracking-[0.06em] text-[#F7F5F0]">
+            {content.brand_name} Tashkent
+          </p>
+          <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-[#9AA4B2]">
+            Оставьте контакты, и мастер-приемщик подтвердит время заезда в
+            бокс, стоимость в сумах и наличие оригинальных расходников.
           </p>
 
-          <div className="mt-8 space-y-5 rounded-2xl border border-white/10 bg-[#151920] p-6">
+          <div className="mt-8 space-y-5 border-t border-white/10 pt-6">
             <div className="flex items-start gap-3.5">
               <MapPin
-                size={20}
+                size={18}
                 weight="regular"
-                className="mt-0.5 shrink-0 text-[#F97316]"
+                className="mt-0.5 shrink-0 text-[#C5AE7E]"
                 aria-hidden="true"
               />
               <div>
-                <p className="text-xs font-medium text-[#9AA4B2]">Адрес</p>
-                <p className="mt-1 text-sm text-[#F3F5F7]">{content.address}</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C5AE7E]">
+                  Адрес
+                </p>
+                <p className="mt-1 text-sm text-[#F7F5F0]">{content.address}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-3.5">
               <Phone
-                size={20}
+                size={18}
                 weight="regular"
-                className="mt-0.5 shrink-0 text-[#F97316]"
+                className="mt-0.5 shrink-0 text-[#C5AE7E]"
                 aria-hidden="true"
               />
               <div>
-                <p className="text-xs font-medium text-[#9AA4B2]">Телефон</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C5AE7E]">
+                  Телефон
+                </p>
                 <a
                   href={`tel:${content.phone.replace(/[^\d+]/g, "")}`}
-                  className="mt-1 inline-block font-mono text-sm text-[#F3F5F7] hover:text-[#F97316]"
+                  className="mt-1 inline-block font-mono text-sm text-[#F7F5F0] hover:text-[#C5AE7E]"
                 >
                   {content.phone}
                 </a>
@@ -124,62 +142,64 @@ export function BookingSection({
 
             <div className="flex items-start gap-3.5">
               <Clock
-                size={20}
+                size={18}
                 weight="regular"
-                className="mt-0.5 shrink-0 text-[#F97316]"
+                className="mt-0.5 shrink-0 text-[#C5AE7E]"
                 aria-hidden="true"
               />
               <div>
-                <p className="text-xs font-medium text-[#9AA4B2]">График работы</p>
-                <p className="mt-1 text-sm text-[#F3F5F7]">{content.hours}</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C5AE7E]">
+                  График работы
+                </p>
+                <p className="mt-1 text-sm text-[#F7F5F0]">{content.hours}</p>
               </div>
             </div>
           </div>
         </div>
 
         <div className="lg:col-span-7">
-          <div className="rounded-2xl border border-white/10 bg-[#151920] p-6 sm:p-8">
+          <div className="border border-white/10 bg-[#181B1F] p-6 sm:p-10">
             {isSubmitted ? (
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-6">
-                <div className="flex items-center gap-3 text-emerald-400">
+              <div className="border border-[#A89060]/50 bg-[#111315] p-6">
+                <div className="flex items-center gap-3 text-[#C5AE7E]">
                   <CheckCircle size={24} weight="bold" aria-hidden="true" />
-                  <h3 className="text-lg font-semibold text-[#F3F5F7]">
+                  <h3 className="font-display text-2xl uppercase tracking-[0.04em] text-[#F7F5F0]">
                     Заявка принята в работу
                   </h3>
                 </div>
-                <p className="mt-2 text-sm text-[#9AA4B2]">
-                  Мастер-приемщик свяжется с вами в ближайшее время по
-                  указанному номеру +998.
+                <p className="mt-3 text-sm leading-relaxed text-[#9AA4B2]">
+                  Мастер-приемщик свяжется с вами в ближайшее время по номеру
+                  +998 для подтверждения времени визита.
                 </p>
                 <button
                   type="button"
                   onClick={() => setIsSubmitted(false)}
-                  className="mt-5 rounded-xl border border-white/15 bg-[#1C222B] px-4 py-2.5 text-sm font-medium text-[#F3F5F7] transition-colors hover:border-white/30"
+                  className="mt-6 border border-[#A89060] px-5 py-2.5 font-display text-xs uppercase tracking-[0.14em] text-[#C5AE7E] transition-colors hover:bg-[#A89060] hover:text-[#111315]"
                 >
                   Создать еще одну заявку
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+              <form onSubmit={handleSubmit} className="space-y-7" noValidate>
                 {selectedServices.length > 0 && (
-                  <div className="rounded-xl border border-[#F97316]/40 bg-[#1C222B] p-4">
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#9AA4B2]">
-                      <span>Выбранные услуги из калькулятора</span>
-                      <span className="font-mono font-semibold text-[#F97316] tabular-nums">
+                  <div className="border border-[#A89060]/40 bg-[#111315] p-4">
+                    <div className="flex items-center justify-between gap-2 font-mono text-xs text-[#C5AE7E]">
+                      <span>ВЫБРАННЫЕ УСЛУГИ</span>
+                      <span className="tabular-nums">
                         {formatUzs(estimatedTotal)}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-sm text-[#F3F5F7]">
+                    <p className="mt-1.5 text-sm text-[#F7F5F0]">
                       {serviceSummary}
                     </p>
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="booking-name"
-                      className="text-sm font-medium text-[#F3F5F7]"
+                      className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C5AE7E]"
                     >
                       Имя
                     </label>
@@ -191,16 +211,16 @@ export function BookingSection({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Сардор Алимов"
-                      className="h-11 rounded-xl border border-white/15 bg-[#0D0F12] px-3.5 text-sm text-[#F3F5F7] placeholder:text-[#9AA4B2]/60 focus:border-[#F97316] focus:outline-none"
+                      className="h-11 border-b border-white/25 bg-transparent px-0 text-sm text-[#F7F5F0] placeholder:text-[#9AA4B2]/55 focus:border-[#C5AE7E] focus:outline-none"
                     />
                   </div>
 
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="booking-phone"
-                      className="text-sm font-medium text-[#F3F5F7]"
+                      className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C5AE7E]"
                     >
-                      Телефон (Узбекистан)
+                      Телефон (+998)
                     </label>
                     <input
                       id="booking-phone"
@@ -211,7 +231,7 @@ export function BookingSection({
                       value={phone}
                       onChange={(e) => setPhone(formatUzPhone(e.target.value))}
                       placeholder="+998 (90) 123-45-67"
-                      className="h-11 rounded-xl border border-white/15 bg-[#0D0F12] px-3.5 font-mono text-sm text-[#F3F5F7] placeholder:text-[#9AA4B2]/60 focus:border-[#F97316] focus:outline-none"
+                      className="h-11 border-b border-white/25 bg-transparent px-0 font-mono text-sm text-[#F7F5F0] placeholder:text-[#9AA4B2]/55 focus:border-[#C5AE7E] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -219,7 +239,7 @@ export function BookingSection({
                 <div className="flex flex-col gap-2">
                   <label
                     htmlFor="booking-car"
-                    className="text-sm font-medium text-[#F3F5F7]"
+                    className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C5AE7E]"
                   >
                     Марка, модель и год автомобиля
                   </label>
@@ -230,15 +250,15 @@ export function BookingSection({
                     required
                     value={carModel}
                     onChange={(e) => setCarModel(e.target.value)}
-                    placeholder="Chevrolet Malibu 2 (2022) / 01 A 123 AA"
-                    className="h-11 rounded-xl border border-white/15 bg-[#0D0F12] px-3.5 text-sm text-[#F3F5F7] placeholder:text-[#9AA4B2]/60 focus:border-[#F97316] focus:outline-none"
+                    placeholder="BYD Song Plus (2024) / 01 A 123 AA"
+                    className="h-11 border-b border-white/25 bg-transparent px-0 text-sm text-[#F7F5F0] placeholder:text-[#9AA4B2]/55 focus:border-[#C5AE7E] focus:outline-none"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <label
                     htmlFor="booking-message"
-                    className="text-sm font-medium text-[#F3F5F7]"
+                    className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C5AE7E]"
                   >
                     Комментарий или симптомы неисправности
                   </label>
@@ -249,7 +269,7 @@ export function BookingSection({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Например: плановое ТО на 40 000 км, проверка тормозных колодок"
-                    className="rounded-xl border border-white/15 bg-[#0D0F12] p-3.5 text-sm text-[#F3F5F7] placeholder:text-[#9AA4B2]/60 focus:border-[#F97316] focus:outline-none"
+                    className="border-b border-white/25 bg-transparent py-2 text-sm text-[#F7F5F0] placeholder:text-[#9AA4B2]/55 focus:border-[#C5AE7E] focus:outline-none"
                   />
                 </div>
 
@@ -259,16 +279,18 @@ export function BookingSection({
                   </p>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 text-sm font-semibold text-[#0D0F12] transition-colors hover:bg-[#EA580C] active:scale-[0.98] disabled:opacity-60 sm:w-auto"
-                >
-                  <PaperPlaneTilt size={17} weight="bold" aria-hidden="true" />
-                  <span>
-                    {isSubmitting ? "Отправка..." : "Записаться на сервис"}
-                  </span>
-                </button>
+                <div className="flex justify-end">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="inline-flex w-full items-center justify-center gap-2 border border-[#A89060] bg-[#A89060] px-7 py-3.5 font-display text-sm font-medium uppercase tracking-[0.14em] text-[#111315] transition-colors hover:bg-[#C5AE7E] active:scale-[0.98] disabled:opacity-60 sm:w-auto"
+                  >
+                    <PaperPlaneTilt size={16} weight="bold" aria-hidden="true" />
+                    <span>
+                      {isSubmitting ? "Отправка..." : "Записаться на сервис"}
+                    </span>
+                  </button>
+                </div>
               </form>
             )}
           </div>

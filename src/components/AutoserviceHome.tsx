@@ -5,7 +5,8 @@ import type { ServiceItem, SiteContentMap } from "@/data/default-content";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { BrandsMarquee } from "@/components/BrandsMarquee";
-import { CapabilitiesBento } from "@/components/CapabilitiesBento";
+import { FeaturedServicesCarousel } from "@/components/FeaturedServicesCarousel";
+import { EditorialFeatures } from "@/components/EditorialFeatures";
 import { ServiceCatalog } from "@/components/ServiceCatalog";
 import { ProcessSection } from "@/components/ProcessSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
@@ -38,12 +39,17 @@ export function AutoserviceHome({ content, services }: AutoserviceHomeProps) {
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[#0D0F12] text-[#F3F5F7]">
-      <Header brandName={content.brand_name} />
+    <div className="flex min-h-[100dvh] flex-col bg-[#EDEBE6] text-[#111315]">
+      <Header brandName={content.brand_name} phone={content.phone} />
       <main className="flex-1">
         <HeroSection content={content} />
         <BrandsMarquee />
-        <CapabilitiesBento content={content} />
+        <FeaturedServicesCarousel
+          services={services}
+          selectedIds={selectedServiceIds}
+          onToggleService={handleToggleService}
+        />
+        <EditorialFeatures content={content} />
         <ServiceCatalog
           services={services}
           selectedIds={selectedServiceIds}

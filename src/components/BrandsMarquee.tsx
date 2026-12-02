@@ -31,15 +31,16 @@ const BRANDS = [
 export function BrandsMarquee() {
   return (
     <section
+      id="brands"
       aria-label="Обслуживаемые марки автомобилей"
-      className="border-y border-white/10 bg-[#151920]/60 py-8 overflow-hidden"
+      className="overflow-hidden border-b border-[#111315]/10 bg-[#EDEBE6] py-10"
     >
       <div className="relative flex w-full overflow-hidden">
-        <div className="animate-marquee flex min-w-max items-center gap-14 pr-14">
+        <div className="animate-marquee flex min-w-max items-center gap-16 pr-16">
           {[...BRANDS, ...BRANDS].map((brand, index) => (
             <div
               key={`${brand.slug}-${index}`}
-              className="flex h-10 items-center justify-center text-[#9AA4B2] opacity-75 transition-opacity hover:opacity-100"
+              className="group flex flex-col items-center gap-3 text-[#4F545C] transition-colors hover:text-[#111315]"
               title={brand.title}
             >
               <svg
@@ -50,6 +51,7 @@ export function BrandsMarquee() {
               >
                 <path d={brand.path} />
               </svg>
+              <span className="h-[1.5px] w-16 bg-[#111315]/35 transition-colors group-hover:bg-[#A89060]" />
             </div>
           ))}
         </div>

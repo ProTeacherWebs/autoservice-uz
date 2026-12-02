@@ -11,22 +11,24 @@
 - [x] Создать `PRD.md`, `SPEC.md`, `TASKS.md`, `SESSION_NOTES.md`
 - [x] Прогнать `lint`, `typecheck`, `build` и загрузить Stage 1 в GitHub (`main`)
 
-## Этап 2 — Визуальная часть сайта, анимации Motion и интерфейс AI-ассистента
-- [x] Сгенерировать 3 фотореалистичных изображения автосервиса в `public/images/` (`hero-garage.jpg`, `diagnostics.jpg`, `engine-service.jpg`)
-- [x] Настроить шрифты `Manrope` + `JetBrains Mono` и темную палитру (`#0D0F12`, `#F97316`) в `layout.tsx` и `globals.css`
+## Этап 2 — Визуальная часть сайта (референс mygarage.dk), Remotion-видео, Motion и AI-ассистент
+- [x] Провести дизайн-интервью (5 вопросов) и зафиксировать дизайн-систему (`DESIGN_SYSTEM.md`: антрацит `#111315`, светлый камень `#EDEBE6`, холодная бронза `#A89060`, шрифты `Oswald` + `Manrope`)
+- [x] Сгенерировать региональные сцены и собрать Hero-видео (`hero-tashkent.mp4`, `hero-poster.jpg`) через Remotion + FFmpeg (`video-studio/`)
+- [x] Убрать публичные ссылки на `/admin` и `/tma` из `Header` и `Footer` (доступ только по прямым URL)
 - [x] Реализовать утилиты форматирования цен в сумах (`UZS`) и телефонов `+998 (XX) XXX-XX-XX` (`src/lib/format.ts`, `src/data/default-content.ts`)
-- [x] Собрать секции главной страницы с анимациями `motion/react`:
-  - [x] `Header` (навигация в одну строку, CTA «Записаться на сервис»)
-  - [x] `HeroSection` (асимметричный split-экран с параллаксом)
-  - [x] `BrandsMarquee` (единая лента логотипов `simple-icons`)
-  - [x] `CapabilitiesBento` (асимметричная bento-сетка с фото техцентра)
-  - [x] `ServiceCatalog` (категории + живой калькулятор ТО в сумах)
+- [x] Собрать секции главной страницы по референсу `mygarage.dk` с анимациями `motion/react`:
+  - [x] `Header` (двухуровневый хедер с центральным логотипом, CTA «Записаться на сервис»)
+  - [x] `HeroSection` (полноэкранное Hero-видео `hero-tashkent.mp4`, заголовок, 2 кнопки, Scroll-индикатор)
+  - [x] `BrandsMarquee` (лента логотипов `simple-icons` с подчеркиванием)
+  - [x] `FeaturedServicesCarousel` (карусель пакетов услуг по 4 карточки с ценами в сумах)
+  - [x] `EditorialFeatures` (чередующиеся 50/50 editorial-блоки)
+  - [x] `ServiceCatalog` (категории + кинетический калькулятор ТО в сумах)
   - [x] `ProcessSection` (4 шага диагностики и ремонта)
   - [x] `ReviewsSection` (отзывы автовладельцев Ташкента)
-  - [x] `BookingSection` (форма записи с маской `+998 (XX) XXX-XX-XX` и валидацией)
-  - [x] `Footer`
+  - [x] `BookingSection` (антрацитовая underline-форма записи с маской `+998 (XX) XXX-XX-XX`)
+  - [x] `Footer` (без публичных ссылок на админку и TMA)
 - [x] Реализовать фиксированный снизу справа виджет AI-ассистента (`AiAssistantWidget.tsx`) с редактированием и удалением сообщений + локальные API-обработчики предпросмотра
-- [x] Создать базовые страницы `/admin` и `/tma` (заглушки до этапов 5 и 6)
+- [x] Создать скрытые страницы `/admin` и `/tma` (заглушки до этапов 5 и 6)
 - [x] Провести анти-слоп и контрастный аудит, прогнать `lint`, `typecheck`, `build`
 - [x] Обновить `TASKS.md` после визуальной части, сделать коммит и пуш в GitHub
 

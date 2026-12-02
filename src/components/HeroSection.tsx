@@ -1,9 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowDownRight, Calculator } from "@phosphor-icons/react";
+import { ArrowDown, ArrowDownRight, Calculator } from "@phosphor-icons/react";
 import type { SiteContentMap } from "@/data/default-content";
 
 interface HeroSectionProps {
@@ -11,76 +10,94 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ content }: HeroSectionProps) {
-  const containerRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
-    target: containerRef,
+    target: sectionRef,
     offset: ["start start", "end start"],
   });
 
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const videoY = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
   return (
     <section
-      ref={containerRef}
-      className="relative flex min-h-[100dvh] items-center pt-12 pb-16 lg:pt-16 lg:pb-20"
+      ref={sectionRef}
+      className="relative flex min-h-[100dvh] items-end overflow-hidden bg-[#111315] pt-24 pb-14 sm:pb-20"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6"
+      <motion.div
+        style={reduceMotion ? undefined : { scale: videoScale, y: videoY }}
+        className="pointer-events-none absolute inset-0"
+      >
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/videos/hero-poster.jpg"
+          aria-label="Видеоролик техцентра Vektor Auto в Ташкенте"
+          className="h-full w-full object-cover"
         >
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-[#F97316]">
-            {content.hero_eyebrow}
-          </p>
-          <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight text-[#F3F5F7] sm:text-5xl lg:text-[54px]">
+          <source src="/videos/hero-tashkent.mp4" type="video/mp4" />
+        </video>
+      </motion.div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111315] via-[#111315]/45 to-[#111315]/55"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#111315]/80 via-[#111315]/25 to-transparent"
+      />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl items-end justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-2xl"
+        >
+          <h1 className="font-display text-4xl font-medium uppercase leading-[1.03] tracking-[0.02em] text-[#F7F5F0] sm:text-6xl lg:text-[64px]">
             {content.hero_title}
           </h1>
-          <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-[#9AA4B2] sm:text-lg">
+          <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-[#D8D6CF] sm:text-lg">
             {content.hero_subtitle}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#booking"
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#F97316] px-6 py-3.5 text-sm font-semibold text-[#0D0F12] transition-colors hover:bg-[#EA580C] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 whitespace-nowrap bg-[#A89060] px-6 py-3.5 font-display text-sm font-medium uppercase tracking-[0.14em] text-[#111315] transition-colors hover:bg-[#C5AE7E] active:scale-[0.98]"
             >
               <span>Записаться на сервис</span>
-              <ArrowDownRight size={17} weight="bold" aria-hidden="true" />
+              <ArrowDownRight size={16} weight="bold" aria-hidden="true" />
             </a>
             <a
               href="#services"
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-white/15 bg-[#151920] px-5 py-3.5 text-sm font-medium text-[#F3F5F7] transition-colors hover:border-white/25 hover:bg-[#1C222B] active:scale-[0.98]"
+              className="inline-flex items-center gap-2 whitespace-nowrap border border-[#C5AE7E]/70 bg-[#111315]/60 px-6 py-3.5 font-display text-sm font-medium uppercase tracking-[0.14em] text-[#F7F5F0] backdrop-blur-sm transition-colors hover:border-[#C5AE7E] hover:bg-[#A89060]/15 active:scale-[0.98]"
             >
-              <Calculator size={17} weight="regular" aria-hidden="true" />
+              <Calculator size={16} weight="regular" aria-hidden="true" />
               <span>Рассчитать ТО</span>
             </a>
           </div>
         </motion.div>
 
-        <div className="lg:col-span-6">
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            style={reduceMotion ? undefined : { y: imageY }}
-            className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#151920]"
-          >
-            <div className="relative aspect-[4/3] w-full">
-              <Image
-                src="/images/hero-garage.jpg"
-                alt="Технический бокс Vektor Auto в Ташкенте с подъемником и диагностическим постом"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          </motion.div>
-        </div>
+        <a
+          href="#brands"
+          aria-label="Перейти к разделам"
+          className="hidden flex-col items-center gap-2 pb-1 text-[#C5AE7E] transition-opacity hover:opacity-80 sm:flex"
+        >
+          <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#F7F5F0]/80">
+            Scroll
+          </span>
+          <span className="h-10 w-px bg-[#A89060]/70" />
+          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#A89060] bg-[#111315]/70 text-[#F7F5F0]">
+            <ArrowDown size={13} weight="bold" aria-hidden="true" />
+          </span>
+        </a>
       </div>
     </section>
   );

@@ -55,16 +55,16 @@ export function ServiceCatalog({
   return (
     <section
       id="services"
-      className="border-t border-white/10 bg-[#151920]/40 py-20 lg:py-24"
+      className="border-t border-[#111315]/10 bg-[#EDEBE6] py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-[#F3F5F7] sm:text-4xl">
-            Услуги и калькулятор стоимости в сумах
+          <h2 className="font-display text-3xl font-medium uppercase tracking-[0.02em] text-[#111315] sm:text-5xl">
+            Калькулятор стоимости ТО в сумах
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#9AA4B2]">
-            Выберите нужные работы в прайсе, чтобы сразу получить предварительную
-            смету в UZS и передать список мастеру при записи.
+          <p className="mt-4 text-base leading-relaxed text-[#4F545C]">
+            Выберите категории и отметьте необходимые работы, чтобы получить
+            точную смету в UZS и передать ее мастеру при записи.
           </p>
         </div>
 
@@ -82,17 +82,17 @@ export function ServiceCatalog({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`relative rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                className={`relative px-4 py-2.5 font-display text-sm uppercase tracking-[0.1em] transition-colors ${
                   isActive
-                    ? "text-[#0D0F12]"
-                    : "border border-white/10 bg-[#151920] text-[#9AA4B2] hover:border-white/20 hover:text-[#F3F5F7]"
+                    ? "text-[#F7F5F0]"
+                    : "border border-[#111315]/15 bg-[#F7F5F0] text-[#4F545C] hover:border-[#A89060] hover:text-[#111315]"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId={reduceMotion ? undefined : "activeCategoryPill"}
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-[#F97316]"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 bg-[#111315]"
                   />
                 )}
                 <span className="relative z-10">{category}</span>
@@ -103,27 +103,29 @@ export function ServiceCatalog({
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="grid grid-cols-1 gap-4 lg:col-span-8">
-            {activeServices.map((service) => {
+            {activeServices.map((service, idx) => {
               const selected = selectedIds.includes(service.id);
               return (
-                <div
+                <motion.div
                   key={service.id}
-                  className={`flex flex-col justify-between gap-4 rounded-2xl border p-5 transition-colors sm:flex-row sm:items-center ${
+                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.3, delay: idx * 0.04 }}
+                  className={`flex flex-col justify-between gap-4 border p-6 transition-all sm:flex-row sm:items-center ${
                     selected
-                      ? "border-[#F97316]/60 bg-[#1C222B]"
-                      : "border-white/10 bg-[#151920] hover:border-white/20"
+                      ? "border-[#A89060] bg-[#F7F5F0] shadow-[0_8px_24px_rgba(17,19,21,0.08)]"
+                      : "border-[#111315]/10 bg-[#F7F5F0] hover:border-[#A89060]/60"
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-3">
-                      <h3 className="text-lg font-medium text-[#F3F5F7]">
-                        {service.title}
-                      </h3>
-                    </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#9AA4B2]">
+                    <h3 className="font-display text-2xl font-medium uppercase tracking-[0.01em] text-[#111315]">
+                      {service.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#4F545C]">
                       {service.description}
                     </p>
-                    <div className="mt-3 flex items-center gap-4 text-xs text-[#9AA4B2]">
+                    <div className="mt-3 flex items-center gap-4 text-xs text-[#5B6068]">
                       <span className="inline-flex items-center gap-1.5 font-mono">
                         <Clock size={14} weight="regular" aria-hidden="true" />
                         {formatDurationMin(service.durationMin)}
@@ -132,16 +134,16 @@ export function ServiceCatalog({
                   </div>
 
                   <div className="flex shrink-0 items-center justify-between gap-4 sm:flex-col sm:items-end">
-                    <span className="font-mono text-lg font-semibold text-[#F3F5F7] tabular-nums">
+                    <span className="font-display text-2xl font-medium text-[#7D673B] tabular-nums">
                       {formatUzs(service.priceUzs)}
                     </span>
                     <button
                       type="button"
                       onClick={() => onToggleService(service.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors active:scale-[0.98] ${
+                      className={`inline-flex items-center gap-1.5 border px-4 py-2 font-display text-xs uppercase tracking-[0.14em] transition-colors active:scale-[0.98] ${
                         selected
-                          ? "bg-[#F97316] text-[#0D0F12] hover:bg-[#EA580C]"
-                          : "border border-white/15 bg-[#1C222B] text-[#F3F5F7] hover:border-white/30"
+                          ? "border-[#111315] bg-[#111315] text-[#F7F5F0]"
+                          : "border-[#A89060] bg-transparent text-[#111315] hover:bg-[#A89060]"
                       }`}
                     >
                       {selected ? (
@@ -157,45 +159,52 @@ export function ServiceCatalog({
                       )}
                     </button>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="sticky top-24 rounded-2xl border border-white/10 bg-[#1C222B] p-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-[#F3F5F7]">
-                  <Wrench size={18} weight="regular" className="text-[#F97316]" aria-hidden="true" />
-                  <h3 className="text-lg font-semibold">Ваша смета</h3>
+            <div className="sticky top-28 border border-[#A89060]/40 bg-[#111315] p-6 text-[#F7F5F0]">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <div className="flex items-center gap-2.5">
+                  <Wrench
+                    size={18}
+                    weight="regular"
+                    className="text-[#C5AE7E]"
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-display text-xl font-medium uppercase tracking-[0.06em]">
+                    Предварительная смета
+                  </h3>
                 </div>
                 {selectedList.length > 0 && (
                   <button
                     type="button"
                     onClick={onClearSelected}
-                    className="inline-flex items-center gap-1 text-xs text-[#9AA4B2] transition-colors hover:text-[#F3F5F7]"
+                    className="inline-flex items-center gap-1 text-xs text-[#9AA4B2] transition-colors hover:text-[#F7F5F0]"
                   >
                     <Trash size={14} weight="regular" aria-hidden="true" />
-                    <span>Очистить</span>
+                    <span>Сбросить</span>
                   </button>
                 )}
               </div>
 
               {selectedList.length === 0 ? (
-                <p className="mt-4 rounded-xl border border-dashed border-white/10 bg-[#151920] p-4 text-sm text-[#9AA4B2]">
-                  Отметьте нужные услуги слева, чтобы рассчитать ориентировочную
-                  стоимость работ и время визита.
+                <p className="mt-5 border border-dashed border-white/15 bg-[#181B1F] p-4 text-sm leading-relaxed text-[#9AA4B2]">
+                  Отметьте нужные услуги слева, чтобы сразу рассчитать стоимость
+                  работ в узбекских сумах и время нахождения авто в боксе.
                 </p>
               ) : (
-                <div className="mt-4 space-y-3">
-                  <ul className="space-y-2.5">
+                <div className="mt-5 space-y-3">
+                  <ul className="space-y-3">
                     {selectedList.map((item) => (
                       <li
                         key={item.id}
                         className="flex items-start justify-between gap-3 text-sm"
                       >
-                        <span className="text-[#F3F5F7]">{item.title}</span>
-                        <span className="shrink-0 font-mono text-xs text-[#9AA4B2] tabular-nums">
+                        <span className="text-[#F7F5F0]">{item.title}</span>
+                        <span className="shrink-0 font-mono text-xs text-[#C5AE7E] tabular-nums">
                           {formatUzs(item.priceUzs)}
                         </span>
                       </li>
@@ -204,16 +213,16 @@ export function ServiceCatalog({
 
                   <div className="border-t border-white/10 pt-4">
                     <div className="flex items-center justify-between text-xs text-[#9AA4B2]">
-                      <span>Ориентировочное время</span>
+                      <span>Время выполнения</span>
                       <span className="font-mono tabular-nums">
                         {formatDurationMin(totals.durationMin)}
                       </span>
                     </div>
-                    <div className="mt-2 flex items-baseline justify-between">
-                      <span className="text-sm font-medium text-[#F3F5F7]">
+                    <div className="mt-3 flex items-baseline justify-between">
+                      <span className="text-sm font-medium text-[#D8D6CF]">
                         Итого по работам
                       </span>
-                      <span className="font-mono text-2xl font-semibold text-[#F97316] tabular-nums">
+                      <span className="font-display text-3xl font-medium text-[#C5AE7E] tabular-nums">
                         {formatUzs(totals.priceUzs)}
                       </span>
                     </div>
@@ -224,7 +233,7 @@ export function ServiceCatalog({
               <button
                 type="button"
                 onClick={onProceedToBooking}
-                className="mt-6 flex w-full items-center justify-center rounded-xl bg-[#F97316] px-4 py-3 text-sm font-semibold text-[#0D0F12] transition-colors hover:bg-[#EA580C] active:scale-[0.98]"
+                className="mt-6 flex w-full items-center justify-center bg-[#A89060] px-4 py-3.5 font-display text-sm font-medium uppercase tracking-[0.14em] text-[#111315] transition-colors hover:bg-[#C5AE7E] active:scale-[0.98]"
               >
                 Записаться на сервис
               </button>

@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
-import { Manrope, JetBrains_Mono } from "next/font/google";
+import { Oswald, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+
+const oswald = Oswald({
+  variable: "--font-oswald",
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -12,14 +19,14 @@ const manrope = Manrope({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Vektor Auto | Автосервис и диагностика в Ташкенте",
+  title: "VEKTOR AUTO | Архитектурный автосервис в Ташкенте",
   description:
-    "Профессиональный автосервис в Ташкенте: плановое ТО, компьютерная диагностика, ремонт ходовой и обслуживание BYD/EV. Прозрачные цены в узбекских сумах.",
+    "Автосервис и диагностический центр в Ташкенте: плановое ТО, компьютерная диагностика, обслуживание BYD, Chevrolet, Kia и премиальных авто. Прозрачные цены в сумах.",
 };
 
 export default function RootLayout({
@@ -30,9 +37,9 @@ export default function RootLayout({
   return (
     <html
       lang="ru"
-      className={`${manrope.variable} ${jetbrainsMono.variable} dark scroll-smooth`}
+      className={`${oswald.variable} ${manrope.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <body className="min-h-[100dvh] bg-[#0D0F12] text-[#F3F5F7] font-sans antialiased selection:bg-[#F97316] selection:text-[#0D0F12]">
+      <body className="min-h-[100dvh] bg-[#EDEBE6] text-[#111315] font-sans antialiased selection:bg-[#A89060] selection:text-[#111315]">
         {children}
       </body>
     </html>
