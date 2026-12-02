@@ -10,6 +10,7 @@ import {
   useScroll,
 } from "motion/react";
 import { List, Phone, X } from "@phosphor-icons/react";
+import { MagneticButton } from "@/components/MagneticButton";
 
 interface HeaderProps {
   brandName: string;
@@ -54,7 +55,6 @@ export function Header({ brandName, phone }: HeaderProps) {
           : "bg-gradient-to-b from-[#111315]/85 via-[#111315]/45 to-transparent"
       }`}
     >
-      {/* Top utility tier (mygarage.dk style) */}
       <div className="mx-auto hidden max-w-7xl items-center justify-between border-b border-white/10 px-6 py-2 text-[11px] uppercase tracking-[0.16em] text-[#C5AE7E] md:flex lg:px-8">
         <div className="flex items-center gap-6">
           <a
@@ -70,14 +70,13 @@ export function Header({ brandName, phone }: HeaderProps) {
           <span>Ежедневно 09:00 - 20:00</span>
           <a
             href="#booking"
-            className="transition-colors hover:text-[#F7F5F0]"
+            className="nav-link-underline transition-colors hover:text-[#F7F5F0]"
           >
             Онлайн-запись
           </a>
         </div>
       </div>
 
-      {/* Main split navigation centered around stacked wordmark */}
       <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-12 lg:px-8">
         <nav
           aria-label="Основные разделы слева"
@@ -87,7 +86,7 @@ export function Header({ brandName, phone }: HeaderProps) {
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap font-display text-sm uppercase tracking-[0.12em] text-[#F7F5F0] transition-colors hover:text-[#C5AE7E]"
+              className="nav-link-underline whitespace-nowrap font-display text-sm uppercase tracking-[0.12em] text-[#F7F5F0] transition-colors hover:text-[#C5AE7E]"
             >
               {item.label}
             </a>
@@ -116,19 +115,21 @@ export function Header({ brandName, phone }: HeaderProps) {
               <a
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap font-display text-sm uppercase tracking-[0.12em] text-[#F7F5F0] transition-colors hover:text-[#C5AE7E]"
+                className="nav-link-underline whitespace-nowrap font-display text-sm uppercase tracking-[0.12em] text-[#F7F5F0] transition-colors hover:text-[#C5AE7E]"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <a
-            href="#booking"
-            className="hidden whitespace-nowrap border border-[#A89060] px-4 py-2 font-display text-xs uppercase tracking-[0.14em] text-[#C5AE7E] transition-colors hover:bg-[#A89060] hover:text-[#111315] sm:inline-flex"
-          >
-            Записаться на сервис
-          </a>
+          <MagneticButton className="hidden sm:inline-block">
+            <a
+              href="#booking"
+              className="inline-flex whitespace-nowrap border border-[#A89060] px-4 py-2 font-display text-xs uppercase tracking-[0.14em] text-[#C5AE7E] transition-colors hover:bg-[#A89060] hover:text-[#111315] active:scale-[0.97]"
+            >
+              Записаться на сервис
+            </a>
+          </MagneticButton>
 
           <button
             type="button"

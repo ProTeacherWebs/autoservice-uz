@@ -1,24 +1,33 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   MapPin,
   Phone,
   Clock,
   CheckCircle,
   PaperPlaneTilt,
+  Copy,
+  Check,
 } from "@phosphor-icons/react";
 import type { ServiceItem, SiteContentMap } from "@/data/default-content";
 import { formatUzPhone, formatUzs, isValidUzPhone } from "@/lib/format";
+import { MagneticButton } from "@/components/MagneticButton";
+import { SPRING_SNAPPY } from "@/lib/motion";
 
 interface BookingSectionProps {
   content: SiteContentMap;
   selectedServices: ServiceItem[];
+  vehicleClassLabel: string;
+  priceMultiplier: number;
 }
 
 export function BookingSection({
   content,
   selectedServices,
+  vehicleClassLabel,
+  priceMultiplier,
 }: BookingSectionProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("+998 (");
@@ -27,12 +36,27 @@ export function BookingSection({
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const estimatedTotal = selectedServices.reduce(
-    (sum, s) => sum + s.priceUzs,
+    (sum, s) => sum + Math.round((s.priceUzs * priceMultiplier) / 1000) * 1000,
     0,
   );
-  const serviceSummary = selectedServices.map((s) => s.title).join(", ");
+  const serviceSummary =
+    selectedServices.length > 0
+      ? `[${vehicleClassLabel}] ${selectedServices.map((s) => s.title).join(", ")}`
+      : "";
+
+  async function handleCopyPhone() {
+    try {
+      await navigator.clipboard.writeText(content.phone);
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 1800);
+    } catch {
+      setCopiedPhone(false);
+    }
+  }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -131,12 +155,32 @@ export function BookingSection({
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C5AE7E]">
                   Телефон
                 </p>
-                <a
-                  href={`tel:${content.phone.replace(/[^\d+]/g, "")}`}
-                  className="mt-1 inline-block font-mono text-sm text-[#F7F5F0] hover:text-[#C5AE7E]"
-                >
-                  {content.phone}
-                </a>
+                <div className="mt-1 flex flex-wrap items-center gap-3">
+                  <a
+                    href={`tel:${content.phone.replace(/[^\d+]/g, "")}`}
+                    className="font-mono text-sm text-[#F7F5F0] hover:text-[#C5AE7E]"
+                  >
+                    {content.phone}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyPhone()}
+                    aria-label="Скопировать номер телефона"
+                    className="inline-flex items-center gap-1 border border-white/15 px-2 py-0.5 font-mono text-[11px] text-[#C5AE7E] transition-colors hover:border-[#C5AE7E]"
+                  >
+                    {copiedPhone ? (
+                      <>
+                        <Check size={12} weight="bold" aria-hidden="true" />
+                        <span>Скопировано</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={12} weight="regular" aria-hidden="true" />
+                        <span>Копия</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -160,7 +204,12 @@ export function BookingSection({
         <div className="lg:col-span-7">
           <div className="border border-white/10 bg-[#181B1F] p-6 sm:p-10">
             {isSubmitted ? (
-              <div className="border border-[#A89060]/50 bg-[#111315] p-6">
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25 }}
+                className="border border-[#A89060]/50 bg-[#111315] p-6"
+              >
                 <div className="flex items-center gap-3 text-[#C5AE7E]">
                   <CheckCircle size={24} weight="bold" aria-hidden="true" />
                   <h3 className="font-display text-2xl uppercase tracking-[0.04em] text-[#F7F5F0]">
@@ -178,7 +227,7 @@ export function BookingSection({
                 >
                   Создать еще одну заявку
                 </button>
-              </div>
+              </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-7" noValidate>
                 {selectedServices.length > 0 && (
@@ -280,16 +329,35 @@ export function BookingSection({
                 )}
 
                 <div className="flex justify-end">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="inline-flex w-full items-center justify-center gap-2 border border-[#A89060] bg-[#A89060] px-7 py-3.5 font-display text-sm font-medium uppercase tracking-[0.14em] text-[#111315] transition-colors hover:bg-[#C5AE7E] active:scale-[0.98] disabled:opacity-60 sm:w-auto"
-                  >
-                    <PaperPlaneTilt size={16} weight="bold" aria-hidden="true" />
-                    <span>
-                      {isSubmitting ? "Отправка..." : "Записаться на сервис"}
-                    </span>
-                  </button>
+                  <MagneticButton className="w-full sm:w-auto">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="inline-flex w-full items-center justify-center gap-2 border border-[#A89060] bg-[#A89060] px-7 py-3.5 font-display text-sm font-medium uppercase tracking-[0.14em] text-[#111315] transition-colors hover:bg-[#C5AE7E] active:scale-[0.97] disabled:opacity-60 sm:w-auto"
+                    >
+                      <AnimatePresence mode="popLayout" initial={false}>
+                        <motion.span
+                          key={isSubmitting ? "sending" : "idle"}
+                          initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                          transition={SPRING_SNAPPY}
+                          className="inline-flex items-center gap-2"
+                        >
+                          <PaperPlaneTilt
+                            size={16}
+                            weight="bold"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            {isSubmitting
+                              ? "Отправка..."
+                              : "Записаться на сервис"}
+                          </span>
+                        </motion.span>
+                      </AnimatePresence>
+                    </button>
+                  </MagneticButton>
                 </div>
               </form>
             )}

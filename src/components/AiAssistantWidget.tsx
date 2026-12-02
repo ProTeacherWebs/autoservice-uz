@@ -13,6 +13,7 @@ import {
   Robot,
 } from "@phosphor-icons/react";
 import type { ChatMessageItem } from "@/data/default-content";
+import { MagneticButton } from "@/components/MagneticButton";
 
 const QUICK_QUESTIONS = [
   "Сколько стоит замена масла?",
@@ -391,22 +392,24 @@ export function AiAssistantWidget() {
         )}
       </AnimatePresence>
 
-      <motion.button
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        whileHover={reduceMotion ? undefined : { scale: 1.03 }}
-        whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-        aria-expanded={isOpen}
-        aria-label={isOpen ? "Закрыть AI-ассистента" : "Открыть AI-ассистента"}
-        className="inline-flex items-center gap-2.5 border border-[#C5AE7E]/60 bg-[#111315] px-5 py-3 font-display text-sm font-medium uppercase tracking-[0.12em] text-[#C5AE7E] shadow-xl transition-colors hover:bg-[#A89060] hover:text-[#111315]"
-      >
-        {isOpen ? (
-          <X size={18} weight="bold" aria-hidden="true" />
-        ) : (
-          <ChatCircleDots size={19} weight="bold" aria-hidden="true" />
-        )}
-        <span className="whitespace-nowrap">AI-помощник</span>
-      </motion.button>
+      <MagneticButton>
+        <motion.button
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
+          whileHover={reduceMotion ? undefined : { scale: 1.03 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+          aria-expanded={isOpen}
+          aria-label={isOpen ? "Закрыть AI-ассистента" : "Открыть AI-ассистента"}
+          className="inline-flex items-center gap-2.5 border border-[#C5AE7E]/60 bg-[#111315] px-5 py-3 font-display text-sm font-medium uppercase tracking-[0.12em] text-[#C5AE7E] shadow-xl transition-colors hover:bg-[#A89060] hover:text-[#111315]"
+        >
+          {isOpen ? (
+            <X size={18} weight="bold" aria-hidden="true" />
+          ) : (
+            <ChatCircleDots size={19} weight="bold" aria-hidden="true" />
+          )}
+          <span className="whitespace-nowrap">AI-помощник</span>
+        </motion.button>
+      </MagneticButton>
     </div>
   );
 }

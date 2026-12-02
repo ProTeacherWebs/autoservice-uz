@@ -2,12 +2,17 @@
 
 import { useMemo, useState } from "react";
 import type { ServiceItem, SiteContentMap } from "@/data/default-content";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { BrandsMarquee } from "@/components/BrandsMarquee";
 import { FeaturedServicesCarousel } from "@/components/FeaturedServicesCarousel";
 import { EditorialFeatures } from "@/components/EditorialFeatures";
-import { ServiceCatalog } from "@/components/ServiceCatalog";
+import {
+  ServiceCatalog,
+  VEHICLE_CLASSES,
+  type VehicleClassOption,
+} from "@/components/ServiceCatalog";
 import { ProcessSection } from "@/components/ProcessSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { BookingSection } from "@/components/BookingSection";
@@ -21,6 +26,9 @@ interface AutoserviceHomeProps {
 
 export function AutoserviceHome({ content, services }: AutoserviceHomeProps) {
   const [selectedServiceIds, setSelectedServiceIds] = useState<number[]>([]);
+  const [vehicleClass, setVehicleClass] = useState<VehicleClassOption>(
+    VEHICLE_CLASSES[0],
+  );
 
   const selectedServices = useMemo(
     () => services.filter((s) => selectedServiceIds.includes(s.id)),
@@ -39,30 +47,39 @@ export function AutoserviceHome({ content, services }: AutoserviceHomeProps) {
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[#EDEBE6] text-[#111315]">
-      <Header brandName={content.brand_name} phone={content.phone} />
-      <main className="flex-1">
-        <HeroSection content={content} />
-        <BrandsMarquee />
-        <FeaturedServicesCarousel
-          services={services}
-          selectedIds={selectedServiceIds}
-          onToggleService={handleToggleService}
-        />
-        <EditorialFeatures content={content} />
-        <ServiceCatalog
-          services={services}
-          selectedIds={selectedServiceIds}
-          onToggleService={handleToggleService}
-          onClearSelected={() => setSelectedServiceIds([])}
-          onProceedToBooking={handleProceedToBooking}
-        />
-        <ProcessSection />
-        <ReviewsSection />
-        <BookingSection content={content} selectedServices={selectedServices} />
-      </main>
-      <Footer content={content} />
-      <AiAssistantWidget />
-    </div>
+    <SmoothScrollProvider>
+      <div className="flex min-h-[100dvh] flex-col bg-[#EDEBE6] text-[#111315]">
+        <Header brandName={content.brand_name} phone={content.phone} />
+        <main className="flex-1">
+          <HeroSection content={content} />
+          <BrandsMarquee />
+          <FeaturedServicesCarousel
+            services={services}
+            selectedIds={selectedServiceIds}
+            onToggleService={handleToggleService}
+          />
+          <EditorialFeatures content={content} />
+          <ServiceCatalog
+            services={services}
+            selectedIds={selectedServiceIds}
+            vehicleClass={vehicleClass}
+            onChangeVehicleClass={setVehicleClass}
+            onToggleService={handleToggleService}
+            onClearSelected={() => setSelectedServiceIds([])}
+            onProceedToBooking={handleProceedToBooking}
+          />
+          <ProcessSection />
+          <ReviewsSection />
+          <BookingSection
+            content={content}
+            selectedServices={selectedServices}
+            vehicleClassLabel={vehicleClass.label}
+            priceMultiplier={vehicleClass.multiplier}
+          />
+        </main>
+        <Footer content={content} />
+        <AiAssistantWidget />
+      </div>
+    </SmoothScrollProvider>
   );
 }
