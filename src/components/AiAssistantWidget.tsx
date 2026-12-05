@@ -6,9 +6,6 @@ import {
   ChatCircleDots,
   X,
   PaperPlaneRight,
-  PencilSimple,
-  Trash,
-  Check,
   ArrowCounterClockwise,
   Robot,
 } from "@phosphor-icons/react";
@@ -40,8 +37,6 @@ export function AiAssistantWidget() {
   const [messages, setMessages] = useState<ChatMessageItem[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [editingId, setEditingId] = useState<number | null>(null);
-  const [editDraft, setEditDraft] = useState("");
   const [errorText, setErrorText] = useState<string | null>(null);
   const listEndRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -99,52 +94,6 @@ export function AiAssistantWidget() {
     void sendQuestion(input);
   }
 
-  async function handleSaveEdit(messageId: number) {
-    const trimmed = editDraft.trim();
-    const sid = sessionIdRef.current;
-    if (!trimmed || !sid) return;
-
-    setIsLoading(true);
-    setErrorText(null);
-    try {
-      const res = await fetch(`/api/chat/messages/${messageId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId: sid, content: trimmed }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setErrorText(data.error ?? "Не удалось обновить сообщение");
-        return;
-      }
-      setMessages(data.messages ?? []);
-      setEditingId(null);
-      setEditDraft("");
-    } catch {
-      setErrorText("Ошибка сохранения");
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
-  async function handleDeleteMessage(messageId: number) {
-    const sid = sessionIdRef.current;
-    if (!sid) return;
-    setErrorText(null);
-    try {
-      const res = await fetch(
-        `/api/chat/messages/${messageId}?sessionId=${encodeURIComponent(sid)}`,
-        { method: "DELETE" },
-      );
-      const data = await res.json();
-      if (res.ok && data.messages) {
-        setMessages(data.messages);
-      }
-    } catch {
-      setErrorText("Не удалось удалить сообщение");
-    }
-  }
-
   async function handleClearChat() {
     const sid = sessionIdRef.current;
     if (!sid) return;
@@ -152,7 +101,6 @@ export function AiAssistantWidget() {
       method: "DELETE",
     });
     setMessages([]);
-    setEditingId(null);
   }
 
   return (
@@ -191,7 +139,7 @@ export function AiAssistantWidget() {
                 {messages.length > 0 && (
                   <button
                     type="button"
-                    onClick={handleClearChat}
+                    onClick={() => void handleClearChat()}
                     title="Очистить историю"
                     aria-label="Очистить историю чата"
                     className="flex h-8 w-8 items-center justify-center text-[#9AA4B2] transition-colors hover:bg-white/10 hover:text-[#F7F5F0]"
@@ -239,7 +187,6 @@ export function AiAssistantWidget() {
                 <AnimatePresence initial={false}>
                   {messages.map((msg) => {
                     const isUser = msg.role === "user";
-                    const isEditing = editingId === msg.id;
 
                     return (
                       <motion.div
@@ -258,91 +205,13 @@ export function AiAssistantWidget() {
                         }`}
                       >
                         <div
-                          className={`group relative max-w-[88%] px-3.5 py-2.5 text-sm leading-relaxed ${
+                          className={`max-w-[88%] px-3.5 py-2.5 text-sm leading-relaxed ${
                             isUser
                               ? "bg-[#A89060] text-[#111315]"
                               : "border border-white/10 bg-[#181B1F] text-[#F7F5F0]"
                           }`}
                         >
-                          {isEditing ? (
-                            <div className="space-y-2">
-                              <textarea
-                                value={editDraft}
-                                onChange={(e) => setEditDraft(e.target.value)}
-                                rows={2}
-                                aria-label="Редактировать сообщение"
-                                className="w-full min-w-[220px] border border-[#111315]/25 bg-white/95 p-2 text-xs text-[#111315] focus:outline-none"
-                              />
-                              <div className="flex justify-end gap-1.5">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setEditingId(null);
-                                    setEditDraft("");
-                                  }}
-                                  className="bg-black/15 px-2.5 py-1 text-xs font-medium text-[#111315]"
-                                >
-                                  Отмена
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => void handleSaveEdit(msg.id)}
-                                  className="inline-flex items-center gap-1 bg-[#111315] px-2.5 py-1 text-xs font-medium text-[#F7F5F0]"
-                                >
-                                  <Check size={12} weight="bold" aria-hidden="true" />
-                                  <span>Сохранить</span>
-                                </button>
-                              </div>
-                            </div>
-                          ) : (
-                            <p className="whitespace-pre-wrap">{msg.content}</p>
-                          )}
-                        </div>
-
-                        <div className="mt-1 flex items-center gap-2 px-1 text-[11px] text-[#9AA4B2]">
-                          {!isUser && (
-                            <span className="font-mono text-[#C5AE7E]">
-                              {msg.source === "admin_kb"
-                                ? "База знаний"
-                                : "AI-ассистент"}
-                            </span>
-                          )}
-                          {msg.isEdited && <span>изменено</span>}
-                          {!isEditing && (
-                            <div className="flex items-center gap-1.5">
-                              {isUser && (
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setEditingId(msg.id);
-                                    setEditDraft(msg.content);
-                                  }}
-                                  aria-label="Редактировать сообщение"
-                                  title="Редактировать"
-                                  className="p-0.5 text-[#9AA4B2] transition-colors hover:text-[#F7F5F0]"
-                                >
-                                  <PencilSimple
-                                    size={13}
-                                    weight="regular"
-                                    aria-hidden="true"
-                                  />
-                                </button>
-                              )}
-                              <button
-                                type="button"
-                                onClick={() => void handleDeleteMessage(msg.id)}
-                                aria-label="Удалить сообщение"
-                                title="Удалить"
-                                className="p-0.5 text-[#9AA4B2] transition-colors hover:text-rose-400"
-                              >
-                                <Trash
-                                  size={13}
-                                  weight="regular"
-                                  aria-hidden="true"
-                                />
-                              </button>
-                            </div>
-                          )}
+                          <p className="whitespace-pre-wrap">{msg.content}</p>
                         </div>
                       </motion.div>
                     );
