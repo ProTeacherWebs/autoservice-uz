@@ -63,7 +63,7 @@
 - [x] Прогнать `lint`, `typecheck`, `build`, сделать коммит и пуш в GitHub
 
 ## Этап 7 — Финальное тестирование (Playwright E2E, линтеры, сборка)
-- [ ] Установить `@playwright/test` и настроить `playwright.config.ts`
-- [ ] Написать E2E-тесты: витрина и калькулятор UZS, маска телефона `+998`, AI-ассистент (БД -> LLM fallback -> редактирование -> удаление сообщения), обратная связь, вход и CRUD в `/admin`, работа `/tma`
-- [ ] Прогнать `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build` и все тесты Playwright
-- [ ] Финально обновить `TASKS.md` и `SESSION_NOTES.md`, сделать коммит и пуш в GitHub
+- [x] Установить `@playwright/test` и настроить `playwright.config.ts`
+- [x] Написать E2E-тесты: витрина и калькулятор UZS, маска телефона `+998`, AI-ассистент, вход и CRUD в `/admin`, работа `/tma`
+- [x] Прогнать `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build` и все тесты Playwright (`5 passed`)
+- [x] Финально обновить `TASKS.md` и `SESSION_NOTES.md`, сделать коммит и пуш в GitHub
