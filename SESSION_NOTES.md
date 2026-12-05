@@ -3,8 +3,9 @@
 ## Основные пути и окружение
 - Папка проекта: `D:\Миша\17-00\autoservice`
 - Репозиторий GitHub: `https://github.com/ProTeacherWebs/autoservice-uz` (ветка `main`)
+- Production URL (Vercel): `https://autoservice-psi-blond.vercel.app`
 - Локальные скиллы: `.agents/skills/unslop`, `.agents/skills/frontend-design`, `.agents/skills/design-taste-frontend`, `.agents/skills/frontend-atlas` (`GOATED-UI-SKILL`)
-- Node/NPM: Windows PowerShell требует вызова `npm.cmd`, `npx.cmd`, `neon.cmd` (из-за ExecutionPolicy для `.ps1`)
+- Node/NPM: Windows PowerShell требует вызова `npm.cmd`, `npx.cmd`, `neon.cmd`, `vercel.cmd` (из-за ExecutionPolicy для `.ps1`)
 
 ## Принятые архитектурные решения
 - Next.js 16 App Router + TypeScript + Tailwind v4 + `motion/react` + `lenis` + `@number-flow/react` + `@phosphor-icons/react` + `simple-icons`.
