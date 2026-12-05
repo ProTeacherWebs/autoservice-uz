@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
+import { getDb } from "@/db";
 import { createFeedbackRequest } from "@/db/queries";
+import { feedbackRequests } from "@/db/schema";
 import { isValidUzPhone } from "@/lib/format";
+import { sendFeedbackToTelegram } from "@/lib/telegram";
 
 const feedbackSchema = z.object({
   name: z.string().trim().min(2, "Укажите имя").max(80),
@@ -31,10 +35,31 @@ export async function POST(request: Request) {
     }
 
     const saved = await createFeedbackRequest(parsed.data);
+    const tg = await sendFeedbackToTelegram({
+      requestId: saved.id,
+      name: parsed.data.name,
+      phone: parsed.data.phone,
+      carModel: parsed.data.carModel,
+      serviceSummary: parsed.data.serviceSummary,
+      estimatedUzs: parsed.data.estimatedUzs,
+      message: parsed.data.message,
+      source: parsed.data.source,
+    });
+
+    if (tg.sent && saved.persisted) {
+      const db = getDb();
+      if (db) {
+        await db
+          .update(feedbackRequests)
+          .set({ telegramSent: true })
+          .where(eq(feedbackRequests.id, saved.id));
+      }
+    }
 
     return NextResponse.json({
       ok: true,
       persisted: saved.persisted,
+      telegramSent: tg.sent,
       requestId: saved.id,
       data: parsed.data,
     });

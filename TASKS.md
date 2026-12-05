@@ -56,11 +56,11 @@
 - [x] Прогнать `lint`, `typecheck`, `build`, сделать коммит и пуш в GitHub
 
 ## Этап 6 — Telegram Mini App (`/tma`) и интеграция с Telegram-ботом
-- [ ] Подключить Telegram WebApp SDK и создать полноценный интерфейс `/tma` (прайс в UZS, запись на сервис, AI-ассистент)
-- [ ] Реализовать серверную валидацию `initData` (`/api/telegram/verify`)
-- [ ] Подключить отправку всех заявок обратной связи (с сайта и из Mini App) одновременно в Neon (админ-панель) и в Telegram-бота
-- [ ] Реализовать `/api/telegram/webhook` с кнопкой запуска Mini App
-- [ ] Прогнать `lint`, `typecheck`, `build`, сделать коммит и пуш в GitHub
+- [x] Подключить Telegram WebApp SDK и создать полноценный интерфейс `/tma` (прайс в UZS, запись на сервис, AI-ассистент)
+- [x] Реализовать серверную валидацию `initData` (`/api/telegram/verify`)
+- [x] Подключить отправку всех заявок обратной связи (с сайта и из Mini App) одновременно в Neon (админ-панель) и в Telegram-бота
+- [x] Реализовать `/api/telegram/webhook` с кнопкой запуска Mini App
+- [x] Прогнать `lint`, `typecheck`, `build`, сделать коммит и пуш в GitHub
 
 ## Этап 7 — Финальное тестирование (Playwright E2E, линтеры, сборка)
 - [ ] Установить `@playwright/test` и настроить `playwright.config.ts`
