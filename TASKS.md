@@ -34,12 +34,12 @@
 - [x] Обновить `TASKS.md` после визуальной части, сделать коммит и пуш в GitHub
 
 ## Этап 3 — Подключение базы данных Neon через CLI и Drizzle ORM
-- [ ] Авторизоваться в Neon CLI (`neon.cmd login --profile DEFAULT`) и создать проект Neon через CLI
-- [ ] Получить `DATABASE_URL` и записать в `.env.local` (шаблон `.env.example` готов)
+- [x] Авторизоваться в Neon CLI (`neon.cmd login --profile DEFAULT`) и создать проект Neon через CLI
+- [x] Получить `DATABASE_URL` и записать в `.env.local` (шаблон `.env.example` готов)
 - [x] Установить `drizzle-orm`, `@neondatabase/serverless`, `drizzle-kit`, `dotenv`, `tsx` и добавить `.env.example`
 - [x] Создать `src/db/schema.ts`, `src/db/index.ts`, `src/db/queries.ts`, `drizzle.config.ts`
 - [x] Написать идемпотентный сид `src/db/seed.ts` (контент сайта, услуги в сумах, стартовая база Q&A)
-- [ ] Выполнить `npm.cmd run db:push` и `npm.cmd run db:seed` после получения `DATABASE_URL`
+- [x] Выполнить `npm.cmd run db:push` и `npm.cmd run db:seed` после получения `DATABASE_URL`
 - [x] Подключить главную страницу и `/api/health`, `/api/content`, `/api/services`, `/api/feedback` к Neon
 - [x] Прогнать `lint`, `typecheck`, `build`, сделать коммит и пуш в GitHub
 
