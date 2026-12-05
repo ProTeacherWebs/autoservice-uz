@@ -44,10 +44,10 @@
 - [x] Прогнать `lint`, `typecheck`, `build`, сделать коммит и пуш в GitHub
 
 ## Этап 4 — Серверная логика AI-ассистента (Gemini 3.1 Flash-Lite / Groq + БД Q&A)
-- [ ] Установить `@google/genai` и `groq-sdk`, настроить `GEMINI_API_KEY` / `GROQ_API_KEY`
-- [ ] Реализовать `src/lib/ai.ts`: приоритетный поиск ответа в `qa_entries` (админские ответы в приоритете), при отсутствии ответа запрос к `gemini-3.1-flash-lite` (или Groq fallback) с контекстом услуг и цен в UZS и запись нового вопроса/ответа в `qa_entries`
-- [ ] Перевести `/api/chat` и `/api/chat/messages/[id]` на Neon (`chat_sessions`, `chat_messages`) с полноценным редактированием (`PATCH`) и удалением (`DELETE`) сообщений
-- [ ] Прогнать `lint`, `typecheck`, `build`, сделать коммит и пуш в GitHub
+- [x] Установить `@google/genai` и `groq-sdk`, настроить `GEMINI_API_KEY` / `GROQ_API_KEY`
+- [x] Реализовать `src/lib/ai.ts`: приоритетный поиск ответа в `qa_entries` (админские ответы в приоритете), при отсутствии ответа запрос к `gemini-3.1-flash-lite` (или Groq fallback) с контекстом услуг и цен в UZS и запись нового вопроса/ответа в `qa_entries`
+- [x] Перевести `/api/chat` и `/api/chat/messages/[id]` на Neon (`chat_sessions`, `chat_messages`) с полноценным редактированием (`PATCH`) и удалением (`DELETE`) сообщений
+- [x] Прогнать `lint`, `typecheck`, `build`, сделать коммит и пуш в GitHub
 
 ## Этап 5 — Админ-панель (`/admin`)
 - [ ] Установить `jose` и `bcryptjs`, реализовать JWT-авторизацию админа (`httpOnly` cookie)
